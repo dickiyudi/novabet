@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NovaBet — Provably Fair Casino</title>
+  <meta name="description" content="NovaBet — casino online provably fair bergaya modern. Dice, Limbo, Crash, Mines, Plinko." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#/" aria-label="NovaBet home">
+        <span class="brand-mark">N</span>
+        <span class="brand-name">Nova<span>Bet</span></span>
+      </a>
+
+      <nav class="nav">
+        <a class="nav-link" href="#/" data-route="/">🏠 <span>Beranda</span></a>
+        <div class="nav-group">CASINO</div>
+        <a class="nav-link" href="#/dice" data-route="/dice">🎲 <span>Dice</span></a>
+        <a class="nav-link" href="#/limbo" data-route="/limbo">🚀 <span>Limbo</span></a>
+        <a class="nav-link" href="#/crash" data-route="/crash">📈 <span>Crash</span></a>
+        <a class="nav-link" href="#/mines" data-route="/mines">💣 <span>Mines</span></a>
+        <a class="nav-link" href="#/plinko" data-route="/plinko">🟢 <span>Plinko</span></a>
+      </nav>
+
+      <div class="sidebar-foot">
+        <button class="btn btn-ghost btn-block" id="fairBtn">🛡️ Providence</button>
+        <p class="muted small">Demo lokal · saldo virtual</p>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <div class="main">
+      <header class="topbar">
+        <button class="icon-btn menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+        <div class="wallet">
+          <div class="balance">
+            <span class="currency">Rp</span>
+            <span id="balance">0</span>
+          </div>
+          <button class="btn btn-primary" id="depositBtn">Deposit</button>
+        </div>
+        <div class="topbar-right">
+          <button class="icon-btn" id="fairBtn2" title="Provably Fair">🛡️</button>
+        </div>
+      </header>
+
+      <main class="content" id="content" aria-live="polite"></main>
+    </div>
+  </div>
+
+  <!-- Providence modal -->
+  <div class="modal" id="fairModal" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2>Provably Fair</h2>
+        <button class="icon-btn" id="fairClose" aria-label="Tutup">✕</button>
+      </div>
+      <p class="muted small">Setiap hasil dihitung dari SHA-256(serverSeed:clientSeed:nonce). Ganti seed kapan saja — server seed baru akan di-hash dan ditampilkan.</p>
+      <label class="field">
+        <span>Client seed</span>
+        <input id="clientSeed" />
+      </label>
+      <div class="field">
+        <span>Server seed hash (aktif)</span>
+        <code id="serverHash" class="hash"></code>
+      </div>
+      <div class="field">
+        <span>Server seed (setelah diganti)</span>
+        <code id="prevServer" class="hash">—</code>
+      </div>
+      <div class="row gap">
+        <button class="btn btn-secondary" id="randomSeed">Acak client seed</button>
+        <button class="btn btn-primary" id="newServer">Ganti server seed</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Deposit modal -->
+  <div class="modal" id="depositModal" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2>Deposit (virtual)</h2>
+        <button class="icon-btn" id="depositClose" aria-label="Tutup">✕</button>
+      </div>
+      <p class="muted small">Tambah saldo virtual untuk bermain. Tidak ada uang sungguhan.</p>
+      <div class="row gap wrap">
+        <button class="btn btn-secondary" data-amount="10000">+10.000</button>
+        <button class="btn btn-secondary" data-amount="50000">+50.000</button>
+        <button class="btn btn-secondary" data-amount="100000">+100.000</button>
+        <button class="btn btn-secondary" data-amount="1000000">+1.000.000</button>
+      </div>
+      <button class="btn btn-ghost" id="resetBalance">Reset saldo ke 0</button>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
